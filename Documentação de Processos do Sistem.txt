@@ -1,192 +1,656 @@
+# DOCUMENTAÇÃO DO SISTEMA MANAUS TECH
 
+## Sistema Integrado de Gestão Logística
 
+**FUCAPI – Fundação Centro de Análise, Pesquisa e Inovação Tecnológica**
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Documentação de Processos do Sistema  
-
-Este documento descreve os fluxos operacionais principais do sistema, detalhando as etapas de autenticação de usuários e o ciclo completo da logística de pedidos.
+**Projeto:** Manaus Tech
+**Área:** Tecnologia da Informação e Logística
+**Local:** Manaus – Amazonas
+**Ano:** 2026
 
 ---
 
-## 1. Fluxograma de Login de Usuários
+# SUMÁRIO
 
-Este fluxo descreve o processo de autenticação de um usuário no sistema. Ele contempla a validação de credenciais e o tratamento de erros em caso de informações incorretas.
-
-### Passo a Passo:
-1. *Início:* O usuário inicia a interação.
-2. *Acessar tela de Login:* O sistema apresenta a interface de autenticação.
-3. *Digitar usuário e senha:* O usuário insere suas credenciais.
-4. *Clicar em "Entrar":* A requisição de login é enviada para validação.
-5. *Validação (Usuário e senha válidos?):*
-   - *SIM:* O usuário é redirecionado para acessar o sistema (Tela Inicial), finalizando o fluxo com sucesso.
-   - *NÃO:* O sistema exibe a mensagem "Login inválido". O usuário é orientado a "Tentar novamente", retornando ao passo de inserção de credenciais.
-
-### Representação Visual (Mermaid)
-```mermaid
-graph TD
-    Start([INÍCIO]) --> Acessar[Acessar tela de Login]
-    Acessar --> Digitar[Digitar usuário e senha]
-    Digitar --> Clicar[Clicar em "Entrar"]
-    Clicar --> Validar{Usuário e senha válidos?}
-    
-    Validar -- SIM --> Sucesso[Acessar o sistema <br> Tela Inicial]
-    Sucesso --> Fim([FIM])
-    
-    Validar -- NÃO --> Erro[Exibir mensagem <br> 'Login inválido']
-    Erro --> Tentar[Tentar novamente]
-    Tentar --> Digitar
-2. Fluxograma das Etapas da Logística
-Este fluxo mapeia o ciclo de vida de um pedido, desde o momento em que é recebido até a confirmação final da entrega ao cliente, incluindo as regras de verificação e reposição de estoque.
-
-Passo a Passo:
-Início: O processo logístico é iniciado.
-
-Recebimento do Pedido: O pedido do cliente entra no sistema logístico.
-
-Verificação de Estoque: O sistema ou operador checa o inventário.
-
-Condição (Produto disponível?):
-
-SIM: Segue para a Separação dos Produtos e, em seguida, para a Conferência.
-
-NÃO: O fluxo desvia para Solicitar reposição, seguido por Aguardar estoque.
-
-Embalagem: Após a conferência ou a chegada do novo estoque, os itens são embalados.
-
-Emissão da Nota Fiscal: O documento fiscal da venda é gerado.
-
-Transporte e Distribuição: O pedido é despachado para a transportadora.
-
-Entrega ao Cliente: O pacote chega ao destinatário.
-
-Confirmação da Entrega: O sistema registra que o cliente recebeu o pacote.
-
-Fim: O ciclo logístico é encerrado.
-
-Representação Visual (Mermaid)
-Snippet de código
-graph TD
-    Start([INÍCIO]) --> Recebimento[Recebimento do Pedido]
-    Recebimento --> Verificacao[Verificação de Estoque]
-    Verificacao --> Condicao{Produto disponível?}
-    
-    Condicao -- SIM --> Separacao[Separação dos Produtos]
-    Separacao --> Conferencia[Conferência]
-    Conferencia --> Embalagem[Embalagem]
-    
-    Condicao -- NÃO --> Reposicao[Solicitar reposição]
-    Reposicao --> Aguardar[Aguardar estoque]
-    Aguardar --> Embalagem
-    
-    Embalagem --> NF[Emissão da Nota Fiscal]
-    NF --> Transporte[Transporte e Distribuição]
-    Transporte --> Entrega[Entrega ao Cliente]
-    Entrega --> Confirmacao[Confirmação da Entrega]
-    Confirmacao --> 
-
-
-    Documentação de Processos do Sistema
-
-Este documento descreve os fluxos operacionais principais do sistema, detalhando as etapas de autenticação de usuários e o ciclo completo da logística de pedidos.
+1. Introdução
+2. Objetivos
+   2.1 Objetivo Geral
+   2.2 Objetivos Específicos
+3. Justificativa
+4. Descrição do Projeto
+   4.1 Visão Geral
+   4.2 Fluxo Geral da Operação
+5. Requisitos do Sistema
+   5.1 Requisitos Funcionais
+   5.2 Requisitos Não Funcionais
+6. Tecnologias Utilizadas
+7. Arquitetura do Sistema
+   7.1 Arquitetura Geral
+   7.2 Integração entre Sistemas
+8. Banco de Dados
+   8.1 Estrutura do Banco
+   8.2 Principais Entidades
+9. Funcionalidades
+   9.1 Autenticação
+   9.2 Gestão de Pedidos
+   9.3 Gestão de Estoque
+   9.4 Recebimento de Mercadorias
+   9.5 Separação e Conferência
+   9.6 Embalagem
+   9.7 Expedição
+   9.8 Transporte e Rastreamento
+   9.9 Devoluções e Cancelamentos
+   9.10 Gestão de Ocorrências
+10. Interface do Sistema
+11. Desenvolvimento
+12. Testes
+13. Resultados
+14. Conclusão
+15. Referências
 
 ---
 
-## 1. Fluxograma de Login de Usuários
+# 1. INTRODUÇÃO
 
-Este fluxo descreve o processo de autenticação de um usuário no sistema. Ele contempla a validação de credenciais e o tratamento de erros em caso de informações incorretas.
+O Manaus Tech é uma proposta de sistema integrado de gestão logística desenvolvido com o objetivo de organizar, controlar e acompanhar o ciclo completo de movimentação de produtos, desde o recebimento pela transportadora até a entrega ao cliente.
 
-### Passo a Passo:
-1. *Início:* O usuário inicia a interação.
-2. *Acessar tela de Login:* O sistema apresenta a interface de autenticação.
-3. *Digitar usuário e senha:* O usuário insere suas credenciais.
-4. *Clicar em "Entrar":* A requisição de login é enviada para validação.
-5. *Validação (Usuário e senha válidos?):*
-   - *SIM:* O usuário é redirecionado para acessar o sistema (Tela Inicial), finalizando o fluxo com sucesso.
-   - *NÃO:* O sistema exibe a mensagem "Login inválido". O usuário é orientado a "Tentar novamente", retornando ao passo de inserção de credenciais.
+A solução foi pensada para representar uma operação logística de grande porte, utilizando conceitos encontrados em grandes operações de comércio eletrônico e distribuição, como Centros de Distribuição (CD), sistemas de gerenciamento de armazém (WMS), sistemas de gerenciamento de transporte (TMS), rastreamento de produtos, controle de estoque, separação, conferência, embalagem, expedição e logística reversa.
 
-### Representação Visual (Mermaid)
-```mermaid
-graph TD
-    Start([INÍCIO]) --> Acessar[Acessar tela de Login]
-    Acessar --> Digitar[Digitar usuário e senha]
-    Digitar --> Clicar[Clicar em "Entrar"]
-    Clicar --> Validar{Usuário e senha válidos?}
-    
-    Validar -- SIM --> Sucesso[Acessar o sistema <br> Tela Inicial]
-    Sucesso --> Fim([FIM])
-    
-    Validar -- NÃO --> Erro[Exibir mensagem <br> 'Login inválido']
-    Erro --> Tentar[Tentar novamente]
-    Tentar --> Digitar
-2. Fluxograma das Etapas da Logística
-Este fluxo mapeia o ciclo de vida de um pedido, desde o momento em que é recebido até a confirmação final da entrega ao cliente, incluindo as regras de verificação e reposição de estoque.
+O sistema busca centralizar as informações da operação, permitindo que diferentes setores acompanhem o status de pedidos, produtos, estoque, transportadoras e entregas.
 
-Passo a Passo:
-Início: O processo logístico é iniciado.
+O fluxo desenvolvido contempla desde a saída do produto da transportadora até sua chegada ao Centro de Distribuição da Manaus Tech, incluindo o tratamento de ocorrências como atraso, extravio, avaria e não realização da coleta.
 
-Recebimento do Pedido: O pedido do cliente entra no sistema logístico.
+A proposta também contempla o fluxo de entrada de produtos no estoque, envolvendo conferência documental, conferência física, inspeção de qualidade, registro no WMS, etiquetagem, endereçamento e atualização do estoque.
 
-Verificação de Estoque: O sistema ou operador checa o inventário.
+---
 
-Condição (Produto disponível?):
+# 2. OBJETIVOS
 
-SIM: Segue para a Separação dos Produtos e, em seguida, para a Conferência.
+## 2.1 Objetivo Geral
 
-NÃO: O fluxo desvia para Solicitar reposição, seguido por Aguardar estoque.
+Desenvolver uma solução integrada para gerenciamento de operações logísticas, permitindo controlar o fluxo de pedidos, produtos, estoque, transporte e entregas de forma organizada, rastreável e eficiente.
 
-Embalagem: Após a conferência ou a chegada do novo estoque, os itens são embalados.
+## 2.2 Objetivos Específicos
 
-Emissão da Nota Fiscal: O documento fiscal da venda é gerado.
+* Implementar autenticação de usuários;
+* Controlar diferentes perfis de acesso;
+* Registrar e acompanhar pedidos;
+* Controlar entrada e saída de produtos;
+* Gerenciar o estoque do Centro de Distribuição;
+* Realizar conferência física e documental;
+* Controlar a separação de produtos;
+* Registrar processos de embalagem;
+* Controlar a expedição;
+* Integrar informações de transportadoras;
+* Permitir acompanhamento do transporte;
+* Registrar ocorrências logísticas;
+* Controlar devoluções e cancelamentos;
+* Implementar logística reversa;
+* Manter histórico das movimentações;
+* Aumentar a rastreabilidade dos produtos;
+* Reduzir erros operacionais;
+* Melhorar a tomada de decisões através das informações do sistema.
 
-Transporte e Distribuição: O pedido é despachado para a transportadora.
+---
 
-Entrega ao Cliente: O pacote chega ao destinatário.
+# 3. JUSTIFICATIVA
 
-Confirmação da Entrega: O sistema registra que o cliente recebeu o pacote.
+Uma operação logística de grande porte necessita de controle sobre todas as etapas que envolvem a movimentação de produtos.
 
-Fim: O ciclo logístico é encerrado.
+Sem um sistema integrado, informações podem ficar espalhadas em diferentes setores, aumentando a possibilidade de erros de estoque, atrasos, produtos extraviados, falhas na comunicação com transportadoras e dificuldades para localizar pedidos.
 
-Representação Visual (Mermaid)
-Snippet de código
-graph TD
-    Start([INÍCIO]) --> Recebimento[Recebimento do Pedido]
-    Recebimento --> Verificacao[Verificação de Estoque]
-    Verificacao --> Condicao{Produto disponível?}
-    
-    Condicao -- SIM --> Separacao[Separação dos Produtos]
-    Separacao --> Conferencia[Conferência]
-    Conferencia --> Embalagem[Embalagem]
-    
-    Condicao -- NÃO --> Reposicao[Solicitar reposição]
-    Reposicao --> Aguardar[Aguardar estoque]
-    Aguardar --> Embalagem
-    
-    Embalagem --> NF[Emissão da Nota Fiscal]
-    NF --> Transporte[Transporte e Distribuição]
-    Transporte --> Entrega[Entrega ao Cliente]
-    Entrega --> Confirmacao[Confirmação da Entrega]
-    Confirmacao --> Fim 
+O Manaus Tech propõe centralizar essas informações em uma única solução.
+
+A utilização de conceitos de WMS e TMS permite separar e controlar as principais atividades do processo logístico. O WMS é utilizado como referência para o gerenciamento das operações dentro do Centro de Distribuição, enquanto o TMS auxilia no acompanhamento do transporte.
+
+A proposta também considera controles de acesso, câmeras, auditorias, inventários periódicos, rastreabilidade de lotes e séries e políticas de qualidade e segurança.
+
+---
+
+# 4. DESCRIÇÃO DO PROJETO
+
+## 4.1 Visão Geral
+
+O Manaus Tech é um sistema de gerenciamento logístico projetado para uma empresa com grande volume de pedidos e movimentação de produtos.
+
+O sistema acompanha o produto desde sua origem até o consumidor final.
+
+O processo pode ser dividido nas seguintes etapas:
+
+**Fornecedor/Transportadora → Centro de Distribuição → Recebimento → Estoque → Separação → Conferência → Embalagem → Expedição → Transporte → Entrega → Cliente**
+
+Quando ocorre algum problema, o sistema permite registrar uma ocorrência e encaminhar a situação para o setor responsável.
+
+## 4.2 Fluxo Geral da Operação
+
+O fluxo começa quando o pedido é recebido pelo sistema.
+
+Primeiramente, o estoque é consultado. Caso o produto esteja disponível, inicia-se o processo de separação. Em seguida, o produto passa pela conferência, embalagem, emissão da documentação fiscal e expedição.
+
+Caso não exista estoque suficiente, o sistema direciona a operação para o processo de reposição e aguarda a disponibilidade do produto.
+
+Depois da expedição, o pedido é encaminhado para transporte e posteriormente entregue ao cliente.
+
+Esse fluxo já está definido na documentação original do projeto.
+
+---
+
+# 5. REQUISITOS DO SISTEMA
+
+## 5.1 Requisitos Funcionais
+
+### RF01 – Login
+
+O sistema deverá permitir que usuários realizem autenticação utilizando usuário e senha.
+
+### RF02 – Controle de usuários
+
+O sistema deverá permitir cadastrar, alterar, bloquear e consultar usuários.
+
+### RF03 – Perfis de acesso
+
+O sistema deverá permitir diferentes níveis de acesso, como:
+
+* Administrador;
+* Gestor;
+* Operador de estoque;
+* Conferente;
+* Expedidor;
+* Atendimento;
+* Usuário de transportadora.
+
+### RF04 – Cadastro de produtos
+
+O sistema deverá permitir cadastrar produtos, códigos, categorias, quantidade, localização e informações de rastreamento.
+
+### RF05 – Controle de estoque
+
+O sistema deverá controlar entradas, saídas, reservas e movimentações de produtos.
+
+### RF06 – Recebimento
+
+O sistema deverá registrar o recebimento de produtos provenientes de fornecedores e transportadoras.
+
+### RF07 – Separação
+
+O sistema deverá gerar tarefas para separação dos produtos dos pedidos.
+
+### RF08 – Conferência
+
+O sistema deverá permitir conferir produtos, quantidades, códigos e integridade.
+
+### RF09 – Embalagem
+
+O sistema deverá registrar o processo de embalagem.
+
+### RF10 – Expedição
+
+O sistema deverá registrar a saída do pedido do Centro de Distribuição.
+
+### RF11 – Rastreamento
+
+O sistema deverá permitir acompanhar o status do pedido durante o transporte.
+
+### RF12 – Ocorrências
+
+O sistema deverá registrar atrasos, extravios, avarias e falhas de coleta.
+
+### RF13 – Devolução
+
+O sistema deverá permitir registrar processos de devolução e logística reversa.
+
+### RF14 – Relatórios
+
+O sistema deverá gerar relatórios sobre estoque, pedidos, entregas, transportadoras e ocorrências.
+
+## 5.2 Requisitos Não Funcionais
+
+* Segurança;
+* Disponibilidade;
+* Desempenho;
+* Escalabilidade;
+* Usabilidade;
+* Rastreabilidade;
+* Integridade dos dados;
+* Controle de acesso;
+* Backup;
+* Auditoria.
+
+---
+
+# 6. TECNOLOGIAS UTILIZADAS
+
+A arquitetura tecnológica poderá utilizar tecnologias adequadas para aplicações web modernas.
+
+### Front-end
+
+* HTML5;
+* CSS3;
+* JavaScript.
+
+### Back-end
+
+* Node.js;
+* API REST.
+
+### Banco de Dados
+
+* MySQL.
+
+### Ferramentas
+
+* Visual Studio Code;
+* Git;
+* GitHub;
+* MySQL Workbench.
+
+### Sistemas de apoio logístico
+
+A solução utiliza conceitos de:
+
+* WMS – Warehouse Management System;
+* TMS – Transportation Management System;
+* ERP – Enterprise Resource Planning;
+* Sistema de rastreamento;
+* Sistema de gestão de pedidos.
+
+---
+
+# 7. ARQUITETURA DO SISTEMA
+
+## 7.1 Arquitetura Geral
+
+O sistema pode ser estruturado em camadas:
+
+**Usuário → Interface Web → API/Back-end → Regras de Negócio → Banco de Dados**
+
+A interface permite que os usuários interajam com o sistema.
+
+O back-end recebe as solicitações, processa as regras de negócio e realiza as operações necessárias no banco de dados.
+
+O banco de dados armazena informações sobre usuários, produtos, pedidos, estoque, transportadoras, movimentações e entregas.
+
+## 7.2 Integração entre Sistemas
+
+Para uma operação logística complexa, o Manaus Tech poderá integrar diferentes módulos.
+
+### WMS
+
+Responsável pelo controle das operações internas do Centro de Distribuição:
+
+* Recebimento;
+* Endereçamento;
+* Armazenagem;
+* Separação;
+* Conferência;
+* Embalagem;
+* Inventário;
+* Expedição.
+
+### TMS
+
+Responsável pelo transporte:
+
+* Transportadoras;
+* Rotas;
+* Coletas;
+* Prazos;
+* Rastreamento;
+* Ocorrências;
+* Entregas.
+
+### ERP
+
+Responsável pelas informações administrativas e comerciais:
+
+* Pedidos;
+* Clientes;
+* Produtos;
+* Faturamento;
+* Notas fiscais.
+
+---
+
+# 8. BANCO DE DADOS
+
+O banco de dados deverá armazenar as informações necessárias para o funcionamento do sistema.
+
+## 8.1 Estrutura do Banco
+
+Entre as principais tabelas estão:
+
+* usuários;
+* perfis;
+* clientes;
+* produtos;
+* categorias;
+* fornecedores;
+* transportadoras;
+* pedidos;
+* itens_pedido;
+* estoque;
+* enderecos_estoque;
+* movimentacoes_estoque;
+* recebimentos;
+* conferencias;
+* embalagens;
+* expedicoes;
+* entregas;
+* ocorrencias;
+* devolucoes;
+* pagamentos;
+* notas_fiscais;
+* auditorias.
+
+## 8.2 Principais Entidades
+
+### Usuário
+
+Armazena as informações dos usuários que acessam o sistema.
+
+### Produto
+
+Armazena informações como código, descrição, categoria, quantidade e identificação.
+
+### Pedido
+
+Representa a compra realizada pelo cliente.
+
+### Estoque
+
+Controla a quantidade disponível de cada produto.
+
+### Transportadora
+
+Armazena informações das empresas responsáveis pelo transporte.
+
+### Entrega
+
+Registra o acompanhamento do pedido até o cliente.
+
+### Ocorrência
+
+Registra problemas durante o processo logístico.
+
+---
+
+# 9. FUNCIONALIDADES
+
+## 9.1 Autenticação
+
+O sistema possui fluxo de login com validação de usuário e senha.
+
+Quando as credenciais são válidas, o usuário acessa o sistema. Caso sejam inválidas, o sistema apresenta uma mensagem de erro e permite uma nova tentativa.
+
+## 9.2 Gestão de Pedidos
+
+Permite:
+
+* Criar pedidos;
+* Consultar pedidos;
+* Alterar status;
+* Separar pedidos;
+* Cancelar pedidos;
+* Acompanhar pedidos;
+* Finalizar pedidos.
+
+## 9.3 Gestão de Estoque
+
+Permite:
+
+* Consultar saldo;
+* Registrar entrada;
+* Registrar saída;
+* Reservar produtos;
+* Controlar localização;
+* Realizar inventário;
+* Identificar produtos com estoque baixo.
+
+## 9.4 Recebimento de Mercadorias
+
+O recebimento envolve:
+
+1. Chegada da transportadora;
+2. Conferência documental;
+3. Conferência física;
+4. Inspeção de qualidade;
+5. Registro no sistema;
+6. Etiquetagem;
+7. Endereçamento;
+8. Atualização do estoque.
+
+Essas etapas estão previstas no fluxo original do projeto.
+
+## 9.5 Separação e Conferência
+
+Após a confirmação do estoque, os produtos são separados.
+
+Depois da separação, ocorre a conferência para garantir que os itens e quantidades correspondam ao pedido.
+
+## 9.6 Embalagem
+
+Os produtos aprovados na conferência são direcionados para embalagem.
+
+O sistema registra a conclusão dessa etapa antes da expedição.
+
+## 9.7 Expedição
+
+A expedição representa a saída do produto do Centro de Distribuição.
+
+Nessa etapa são registrados:
+
+* Pedido;
+* Volume;
+* Transportadora;
+* Data;
+* Horário;
+* Rota;
+* Documento fiscal;
+* Status da expedição.
+
+## 9.8 Transporte e Rastreamento
+
+Após a expedição, o pedido é entregue à transportadora.
+
+O sistema poderá acompanhar:
+
+**Coleta → Em transporte → Centro de distribuição → Em rota de entrega → Entregue**
+
+Também deverão ser registradas ocorrências.
+
+Entre elas:
+
+* Produto não coletado;
+* Produto extraviado;
+* Produto avariado;
+* Atraso na entrega.
+
+O documento original já prevê abertura de chamado, investigação com a transportadora e cobrança de prazo para essas situações.
+
+## 9.9 Devoluções e Cancelamentos
+
+O sistema deverá analisar o status do pedido antes de realizar o cancelamento.
+
+Quando o pedido ainda não foi enviado, o cancelamento pode ocorrer diretamente.
+
+Quando o pedido já foi enviado, será iniciado o processo de logística reversa.
+
+O fluxo original prevê coleta do produto, recebimento no CD, conferência, validação e posterior estorno.
+
+## 9.10 Gestão de Ocorrências
+
+Cada ocorrência deverá possuir:
+
+* Número;
+* Pedido;
+* Produto;
+* Transportadora;
+* Tipo de ocorrência;
+* Data;
+* Descrição;
+* Responsável;
+* Status;
+* Solução;
+* Histórico.
+
+---
+
+# 10. INTERFACE DO SISTEMA
+
+A interface deverá ser desenvolvida de forma simples e intuitiva, permitindo que cada usuário tenha acesso às funções relacionadas ao seu setor.
+
+## Tela de Login
+
+* Usuário;
+* Senha;
+* Botão Entrar;
+* Mensagem de erro.
+
+## Dashboard
+
+O painel principal poderá apresentar:
+
+* Pedidos recebidos;
+* Pedidos em separação;
+* Pedidos em embalagem;
+* Pedidos expedidos;
+* Entregas em andamento;
+* Entregas atrasadas;
+* Ocorrências;
+* Estoque baixo.
+
+## Menu Principal
+
+O sistema poderá apresentar:
+
+**Dashboard | Pedidos | Estoque | Recebimento | Separação | Expedição | Transportadoras | Entregas | Devoluções | Relatórios | Usuários**
+
+---
+
+# 11. DESENVOLVIMENTO
+
+O desenvolvimento do Manaus Tech deverá ser realizado de forma modular.
+
+### Etapa 1 – Levantamento
+
+Identificação dos processos logísticos e das necessidades do sistema.
+
+### Etapa 2 – Modelagem
+
+Criação dos fluxogramas, banco de dados e arquitetura.
+
+### Etapa 3 – Desenvolvimento do Front-end
+
+Construção das telas utilizando HTML, CSS e JavaScript.
+
+### Etapa 4 – Desenvolvimento do Back-end
+
+Implementação da API, regras de negócio e autenticação.
+
+### Etapa 5 – Banco de Dados
+
+Criação das tabelas, relacionamentos e operações de consulta e alteração.
+
+### Etapa 6 – Integração
+
+Integração entre interface, API e banco de dados.
+
+### Etapa 7 – Testes
+
+Testes dos fluxos principais e tratamento de erros.
+
+### Etapa 8 – Implantação
+
+Disponibilização do sistema para utilização.
+
+---
+
+# 12. TESTES
+
+Os testes devem verificar se cada etapa do sistema funciona corretamente.
+
+## Teste de Login
+
+**Entrada:** usuário e senha válidos.
+**Resultado esperado:** acesso ao sistema.
+
+**Entrada:** usuário ou senha inválidos.
+**Resultado esperado:** mensagem de login inválido.
+
+## Teste de Estoque
+
+**Entrada:** pedido com produto disponível.
+**Resultado:** pedido encaminhado para separação.
+
+**Entrada:** produto indisponível.
+**Resultado:** solicitação de reposição.
+
+## Teste de Entrega
+
+**Entrada:** pedido expedido.
+**Resultado:** pedido entra em acompanhamento de transporte.
+
+## Teste de Ocorrência
+
+**Entrada:** atraso identificado.
+**Resultado:** ocorrência registrada e encaminhada para tratamento.
+
+## Teste de Devolução
+
+**Entrada:** cliente solicita devolução após envio.
+**Resultado:** processo de logística reversa iniciado.
+
+---
+
+# 13. RESULTADOS
+
+A proposta do Manaus Tech proporciona uma visão integrada do processo logístico.
+
+Entre os principais resultados esperados estão:
+
+* Maior controle do estoque;
+* Redução de erros de separação;
+* Maior rastreabilidade;
+* Melhor acompanhamento das entregas;
+* Controle das transportadoras;
+* Registro de ocorrências;
+* Organização dos processos do Centro de Distribuição;
+* Maior velocidade na identificação de problemas;
+* Histórico das movimentações;
+* Melhor comunicação entre setores;
+* Maior controle sobre devoluções;
+* Disponibilidade de informações para tomada de decisão.
+
+O sistema também possibilita uma visão do pedido desde seu recebimento até a confirmação da entrega, conforme o fluxo definido no projeto.
+
+---
+
+# 14. CONCLUSÃO
+
+O Manaus Tech apresenta uma proposta de sistema integrado para gerenciamento de operações logísticas, buscando representar uma estrutura de grande porte e alto volume de movimentações.
+
+A solução integra processos de recebimento, estoque, separação, conferência, embalagem, expedição, transporte, entrega e logística reversa.
+
+A utilização de conceitos de WMS, TMS e integração de sistemas permite estruturar uma operação mais organizada e rastreável.
+
+Além do controle operacional, a solução possibilita registrar ocorrências, acompanhar transportadoras, controlar usuários e manter um histórico das movimentações.
+
+Dessa forma, o projeto demonstra como a Tecnologia da Informação pode ser utilizada para apoiar operações logísticas complexas, aumentando o controle, a eficiência e a capacidade de acompanhamento dos processos.
+
+O projeto também pode ser ampliado futuramente com recursos como leitura de código de barras, RFID, inteligência artificial para previsão de demanda, otimização de rotas, notificações automáticas, aplicativos para motoristas, dashboards gerenciais e integração com sistemas externos.
+
+---
+
+# 15. REFERÊNCIAS
+
+MANAUS TECH. **Documentação de Processos do Sistema**. Documento interno do projeto. 2026.
+
+MANAUS TECH. **Fluxograma – Tratativa com a Transportadora até a Chegada ao Centro de Distribuição**. Documento interno do projeto. 2026.
+
+MANAUS TECH. **Fluxograma – Processo Logístico do Produto no Centro de Distribuição**. Documento interno do projeto. 2026.
+
+MANAUS TECH. **Fluxograma – Cancelamento de Compra pelo Cliente, Retorno do Produto e Estorno**. Documento interno do projeto. 2026.
+
+FUCAPI – Fundação Centro de Análise, Pesquisa e Inovação Tecnológica. **Informações institucionais**. Manaus, AM.
+
