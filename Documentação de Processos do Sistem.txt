@@ -78,4 +78,87 @@ graph TD
     NF --> Transporte[Transporte e Distribuição]
     Transporte --> Entrega[Entrega ao Cliente]
     Entrega --> Confirmacao[Confirmação da Entrega]
+    Confirmacao --> 
+
+
+    Documentação de Processos do Sistema
+
+Este documento descreve os fluxos operacionais principais do sistema, detalhando as etapas de autenticação de usuários e o ciclo completo da logística de pedidos.
+
+---
+
+## 1. Fluxograma de Login de Usuários
+
+Este fluxo descreve o processo de autenticação de um usuário no sistema. Ele contempla a validação de credenciais e o tratamento de erros em caso de informações incorretas.
+
+### Passo a Passo:
+1. *Início:* O usuário inicia a interação.
+2. *Acessar tela de Login:* O sistema apresenta a interface de autenticação.
+3. *Digitar usuário e senha:* O usuário insere suas credenciais.
+4. *Clicar em "Entrar":* A requisição de login é enviada para validação.
+5. *Validação (Usuário e senha válidos?):*
+   - *SIM:* O usuário é redirecionado para acessar o sistema (Tela Inicial), finalizando o fluxo com sucesso.
+   - *NÃO:* O sistema exibe a mensagem "Login inválido". O usuário é orientado a "Tentar novamente", retornando ao passo de inserção de credenciais.
+
+### Representação Visual (Mermaid)
+```mermaid
+graph TD
+    Start([INÍCIO]) --> Acessar[Acessar tela de Login]
+    Acessar --> Digitar[Digitar usuário e senha]
+    Digitar --> Clicar[Clicar em "Entrar"]
+    Clicar --> Validar{Usuário e senha válidos?}
+    
+    Validar -- SIM --> Sucesso[Acessar o sistema <br> Tela Inicial]
+    Sucesso --> Fim([FIM])
+    
+    Validar -- NÃO --> Erro[Exibir mensagem <br> 'Login inválido']
+    Erro --> Tentar[Tentar novamente]
+    Tentar --> Digitar
+2. Fluxograma das Etapas da Logística
+Este fluxo mapeia o ciclo de vida de um pedido, desde o momento em que é recebido até a confirmação final da entrega ao cliente, incluindo as regras de verificação e reposição de estoque.
+
+Passo a Passo:
+Início: O processo logístico é iniciado.
+
+Recebimento do Pedido: O pedido do cliente entra no sistema logístico.
+
+Verificação de Estoque: O sistema ou operador checa o inventário.
+
+Condição (Produto disponível?):
+
+SIM: Segue para a Separação dos Produtos e, em seguida, para a Conferência.
+
+NÃO: O fluxo desvia para Solicitar reposição, seguido por Aguardar estoque.
+
+Embalagem: Após a conferência ou a chegada do novo estoque, os itens são embalados.
+
+Emissão da Nota Fiscal: O documento fiscal da venda é gerado.
+
+Transporte e Distribuição: O pedido é despachado para a transportadora.
+
+Entrega ao Cliente: O pacote chega ao destinatário.
+
+Confirmação da Entrega: O sistema registra que o cliente recebeu o pacote.
+
+Fim: O ciclo logístico é encerrado.
+
+Representação Visual (Mermaid)
+Snippet de código
+graph TD
+    Start([INÍCIO]) --> Recebimento[Recebimento do Pedido]
+    Recebimento --> Verificacao[Verificação de Estoque]
+    Verificacao --> Condicao{Produto disponível?}
+    
+    Condicao -- SIM --> Separacao[Separação dos Produtos]
+    Separacao --> Conferencia[Conferência]
+    Conferencia --> Embalagem[Embalagem]
+    
+    Condicao -- NÃO --> Reposicao[Solicitar reposição]
+    Reposicao --> Aguardar[Aguardar estoque]
+    Aguardar --> Embalagem
+    
+    Embalagem --> NF[Emissão da Nota Fiscal]
+    NF --> Transporte[Transporte e Distribuição]
+    Transporte --> Entrega[Entrega ao Cliente]
+    Entrega --> Confirmacao[Confirmação da Entrega]
     Confirmacao --> Fim 
