@@ -1,1 +1,60 @@
- 
+ 1: Fluxograma  Tratativa com a Transportadora até a Chegada ao Centro de Distribuição da Manaus Tech
+• ​INÍCIO
+• ​Produto sai da Transportadora: Coleta realizada pela transportadora (parceira)
+• ​Monitoramento da Entrega: Acompanhar status no sistema (TMS) e prazos acordados
+• ​Ocorrências / Desvios:
+• ​Produto Esquecido (prazo não coletado): Transportadora não realizou a coleta no prazo acordado
+• ​Ação: Abertura de Chamado para Transportadora (Registrar ocorrência no sistema TMS e contatar transportadora)
+• ​Produto Extraviado (perda/roubo/avaria): Produto não localizado ou com avaria irreparável
+• ​Ação: Investigação com Transportadora (Solicitar rastreamento, comprovantes e posicionamento formal)
+• ​Atraso na Entrega (atraso fora do SLA): Entrega não realizada dentro do prazo acordado
+• ​Ação: Notificação e Acompanhamento (Cobrança de prazo e atualização do cliente se necessário)
+• ​Solução:
+• ​Coleta realizada ou localizada
+• ​Produto recuperado ou reexpedido
+• ​Prazo regularizado
+• ​Transporte até o CD Manaus Tech: Produto segue para o Centro de Distribuição da Manaus Tech
+• ​Chegada no CD Manaus Tech: Recebimento realizado pela equipe de recebimento
+
+
+​2. Fluxograma – Processo Logístico do Produto no Centro de Distribuição (Entrada no Estoque)
+• ​INÍCIO
+• ​Recebimento Inbound: Conferência inicial da transportadora e documentação (CT-e / NF-e)
+• ​Conferência Documental: Verificação de notas, pedidos, volumes, chaves de acesso e dados fiscais
+• ​Conferência Física: Conferência dos itens, quantidades, modelos, séries e integridade
+• ​Inspeção de Qualidade: Verificação de avarias, embalagem, lacres e padrões de qualidade
+• ​Entrada no Sistema (WMS): Lançamento das notas, itens e lotes no sistema. Geração de código de barras (se aplicável)
+• ​Etiquetagem: Etiqueta logística aplicada nos produtos e volumes para rastreamento
+• ​Armazenagem: Endereçamento e armazenamento nos locais definidos pelo sistema
+• ​Atualização de Estoque: Estoque disponível atualizado em tempo real para vendas e expedição
+
+​Controles Aplicados em todo o Processo:
+• ​Controle de acesso ao CD
+• ​Câmeras de monitoramento
+• ​Auditoria de processos
+• ​Inventários periódicos
+• ​Rastreabilidade (lotes/séries)
+• ​Políticas de qualidade e segurança
+​3. Fluxograma – Cancelamento de Compra pelo Cliente, Retorno do Produto e Estorno
+• ​INÍCIO
+• ​Cliente solicita cancelamento: Solicitação realizada no site, app ou atendimento
+• ​Análise do Pedido: Verificação do status do pedido (se já foi faturado, separado ou enviado)
+• ​Decisão: Pedido já foi faturado/enviado?
+• ​Caminho NÃO (Antes do envio):
+• ​3A. Cancelamento imediato: Pedido cancelado no sistema antes do envio
+• ​4A. Estorno automático: Estorno realizado conforme forma de pagamento
+• ​5A. Notificação ao cliente: Cliente informado sobre o cancelamento e estorno
+
+• ​Caminho SIM (Após o envio):
+• ​3B. Produto em trânsito/entregue: Cancelar pedido e iniciar processo de retorno
+• ​4B. Reverso Logístico (Devolução): Transportadora coleta o produto com cliente ou em ponto de coleta
+• ​5B. Recebimento no CD e Conferência: Produto recebido no CD, conferido e validado para retorno ao estoque
+• ​6B. Estorno do valor: Estorno efetuado na mesma forma de pagamento (prazo conforme operadora)
+• ​7B. Notificação ao cliente: Cliente informado sobre recebimento e estorno
+
+​Políticas e Prazos Importantes:
+• ​Cancelamento antes do envio: Estorno em até 1 dia útil.
+• ​Cancelamento após envio: Cliente tem até 7 dias corridos para devolução (conforme CDC).
+• ​Condição do produto: Produto deve estar sem uso, na embalagem original e com todos os acessórios.
+• ​Estorno: Prazo conforme meio de pagamento (2 a 30 dias úteis).
+• ​Frete de devolução: Conforme política (Manaus Tech ou cliente, dependendo do motivo). 

@@ -78,4 +78,4 @@ graph TD
     NF --> Transporte[Transporte e Distribuição]
     Transporte --> Entrega[Entrega ao Cliente]
     Entrega --> Confirmacao[Confirmação da Entrega]
-    Confirmacao --> Fim([FIM])
+    Confirmacao --> Fim 
